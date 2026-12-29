@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hbd Yah Raran burid</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 20px;
+      background: #fff;
+      color: #171717;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main {
+      width: min(100%, 640px);
+      margin: 0 auto;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-size: 25px;
+      font-weight: 600;
+    }
+    .choices {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .choices button {
+      padding: 10px 18px;
+      border: 1px solid #d7d7d7;
+      border-radius: 4px;
+      background: #fff;
+      color: #171717;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .choices button:hover,
+    .choices button[aria-pressed="true"] {
+      border-color: #171717;
+    }
+    .choices button:focus-visible {
+      outline: 2px solid #171717;
+      outline-offset: 3px;
+    }
+    .result {
+      margin-top: 28px;
+    }
+    .result img {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+    .result p {
+      margin: 16px 0 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .empty,
+    .error {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 480px) {
+      body { padding-top: 36px; }
+      h1 { font-size: 22px; }
+      .result img { max-height: 62vh; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Itu Dipencet Ran</h1>
+
+    <div class="choices" id="choices" aria-label="Pilihan foto">
+      <button type="button" data-index="0" aria-pressed="false">pencet be</button>
+    </div>
+
+    <section class="result" aria-live="polite">
+      <p class="empty" id="empty"></p>
+      <img id="photo" alt="Foto yang dipilih" hidden>
+      <div id="messages" hidden></div>
+      <p class="error" id="error" hidden></p>
+    </section>
+  </main>
+
+  <script>
+    // Ganti nama file dan ucapan di bagian ini sesuai kebutuhan.
+    const items = [
+      {
+        image: "foto/foto1.jpg",
+        messages: [
+          "Raran Burid, karna kita dak pernah foto bareng dan cuma PERNAH main robelok, jadi foto ini yang ku pake datau pernah dak fotbar samo kau aku lah lupo pulo, maaf telat mengirim karena aku bingung mikiri konsepnya, jyujyur tiap ketemu kau tu aku pengen gangguin be dak tau ngapo lah kodratnyo mungkin maaf kalo selama ini aku jadi orang yang sangat ngeseli banyak salah jugo, semoga kau suka hadiahnyo, itu aku belajar cara buatnyo, awas be diomongi beli ngamuk aku,",
+          "maaf kalo web nya terlihat sangat effortless"
+        ]
+      }
+    ];
+
+    const buttons = document.querySelectorAll(".choices button");
+    const photo = document.getElementById("photo");
+    const messages = document.getElementById("messages");
+    const empty = document.getElementById("empty");
+    const error = document.getElementById("error");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = items[Number(button.dataset.index)];
+
+        buttons.forEach((other) => {
+          other.setAttribute("aria-pressed", String(other === button));
+        });
+
+        empty.hidden = true;
+        error.hidden = true;
+messages.hidden = true;
+
+photo.onload = () => {
+  photo.hidden = false;
+  messages.replaceChildren();
+
+  item.messages.forEach((text) => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    messages.appendChild(paragraph);
+  });
+
+  messages.hidden = false;
+};
+        photo.onerror = () => {
+          error.textContent = `Foto tidak ditemukan. Simpan gambar dengan nama ${item.image} di folder yang sama dengan halaman ini.`;
+          error.hidden = false;
+        };
+        photo.src = item.image;
+        photo.alt = `Foto ${Number(button.dataset.index) + 1}`;
+      });
+    });
+  </script>
+</body>
+</html>
